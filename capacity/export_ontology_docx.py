@@ -1,6 +1,7 @@
 """Export the ontology operations design using the existing DOCX dependency."""
 from __future__ import annotations
 
+import argparse
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -58,7 +59,14 @@ def add_table(doc, lines):
 
 
 def main():
-    text = SOURCE.read_text(encoding="utf-8")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", type=Path, default=SOURCE)
+    args = parser.parse_args()
+    text = args.source.read_text(encoding="utf-8")
+    date_match = re.search(r"기준일: (\d{4}-\d{2}-\d{2})", text)
+    if date_match is None:
+        raise ValueError("Source must include 기준일: YYYY-MM-DD")
+    document_date = datetime.strptime(date_match[1], "%Y-%m-%d").replace(tzinfo=timezone.utc)
     doc = Document()
     for border in doc.styles.element.xpath(".//w:pBdr"):
         border.getparent().remove(border)
@@ -92,13 +100,13 @@ def main():
         style.paragraph_format.keep_with_next = True
     footer = section.footer.paragraphs[0]
     footer.alignment = 2
-    footer.add_run("2026-11-16  |  ").font.size = Pt(8)
+    footer.add_run(f"{document_date:%Y-%m-%d}  |  ").font.size = Pt(8)
     footer._p.append(element("fldSimple", instr="PAGE"))
     doc.core_properties.title = text.splitlines()[0][2:]
-    doc.core_properties.subject = "업무 지식의 생성과 지속적인 변경 관리"
+    doc.core_properties.subject = next(line for line in text.splitlines()[1:] if line.strip())
     doc.core_properties.author = ""
     doc.core_properties.language = "ko-KR"
-    doc.core_properties.created = datetime(2026, 11, 16, tzinfo=timezone.utc)
+    doc.core_properties.created = document_date
     doc.core_properties.modified = doc.core_properties.created
     lines = text.splitlines()
     index = 0
@@ -122,7 +130,7 @@ def main():
         elif line:
             inline(doc.add_paragraph(), line)
         index += 1
-    output = SOURCE.with_suffix(".docx")
+    output = args.source.with_suffix(".docx")
     doc.save(output)
     print(f"Saved {output} ({output.stat().st_size:,} bytes)")
 
