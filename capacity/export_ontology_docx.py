@@ -63,6 +63,7 @@ def main():
     parser.add_argument("--source", type=Path, default=SOURCE)
     args = parser.parse_args()
     text = args.source.read_text(encoding="utf-8")
+    visual_document = bool(re.search(r"^!\[", text, re.MULTILINE))
     date_match = re.search(r"기준일: (\d{4}-\d{2}-\d{2})", text)
     if date_match is None:
         raise ValueError("Source must include 기준일: YYYY-MM-DD")
@@ -87,8 +88,8 @@ def main():
         style.paragraph_format.widow_control = True
         style.element.get_or_add_pPr().append(element("snapToGrid", val=0))
     normal = doc.styles["Normal"]
-    normal.font.size = Pt(10.5)
-    normal.paragraph_format.line_spacing = Pt(15.5)
+    normal.font.size = Pt(11 if visual_document else 10.5)
+    normal.paragraph_format.line_spacing = Pt(16.5 if visual_document else 15.5)
     normal.paragraph_format.space_after = Pt(6)
     for name, size in (("Title", 24), ("Heading 1", 17), ("Heading 2", 12)):
         style = doc.styles[name]
@@ -119,7 +120,19 @@ def main():
                 index += 1
             add_table(doc, block)
             continue
-        if line == "<!-- pagebreak -->":
+        picture = re.fullmatch(r"!\[([^]]+)\]\(([^)]+)\)", line)
+        if picture:
+            paragraph = doc.add_paragraph()
+            paragraph.paragraph_format.line_spacing = 1
+            paragraph.paragraph_format.keep_with_next = True
+            shape = paragraph.add_run().add_picture(str(args.source.parent / picture[2]), width=Cm(16.6))
+            shape._inline.docPr.set("descr", picture[1])
+            caption = doc.add_paragraph()
+            caption.paragraph_format.space_after = Pt(10)
+            run = caption.add_run(picture[1])
+            run.font.size = Pt(9)
+            run.font.color.rgb = RGBColor.from_string("536873")
+        elif line == "<!-- pagebreak -->":
             doc.add_page_break()
         elif line.startswith("# "):
             doc.add_paragraph(line[2:], "Title")
