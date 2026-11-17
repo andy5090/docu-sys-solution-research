@@ -75,12 +75,12 @@ def overview():
 
 def knowledge():
     d=Diagram(700)
-    d.node(565,265,470,155,"단위 작업","업무 조건에 맞는 절차",AQUA,TEAL)
-    for x,y,t,detail in [(20,65,"담당 역할","수행자 · 검토자"),(1200,65,"적용 조건","사업장 · 대상 · 시점"),
-                         (20,465,"규격과 통제","값 · 단위 · 예방 항목"),(1200,465,"필요 증빙","양식 · 완료 조건")]:
+    d.node(565,265,470,155,"품질 검토 요청","적용 절차 Q-01 / R4",AQUA,TEAL)
+    for x,y,t,detail in [(20,65,"검토 역할","품질 담당 · 공정 담당"),(1200,65,"적용 조건","사업장 A · 공정변경"),
+                         (20,465,"요청 조건","필수 자료 누락 시 보류"),(1200,465,"필수 증빙","검사성적서 · 변경검토서")]:
         d.node(x,y,380,155,t,detail)
-    d.node(565,35,470,145,"원문 근거","문서 개정 · 조항 · 표")
-    d.node(565,510,470,145,"업무 사례","정상 · 예외 · 판단 보류",SAND,AMBER)
+    d.node(565,35,470,145,"절차서 Q-01","R4 개정 · 3.2 조항")
+    d.node(565,510,470,145,"확인할 결과","자료 누락 → 요청 보류",SAND,AMBER)
     d.arrow([(400,142),(485,142),(485,305),(565,305)])
     d.arrow([(1200,142),(1115,142),(1115,305),(1035,305)])
     d.arrow([(400,542),(485,542),(485,380),(565,380)])
@@ -92,29 +92,90 @@ def knowledge():
 
 
 def journey():
-    d=Diagram(840)
-    titles=[("1  업무 선택","대상과 조건 입력"),("2  기준 확인","절차와 근거 조회"),("3  수행 확인","체크와 증빙 입력"),("4  요청 승인","허용된 시스템 등록")]
-    for i,(t,sub) in enumerate(titles):
-        x=20+i*410
-        d.node(x,20,330,150,t,sub,AQUA if i==3 else PALE,TEAL if i==3 else NAVY)
-        if i<3:d.arrow([(x+330,95),(x+410,95)])
-    d.draw.rounded_rectangle((20,240,1580,805),radius=12,outline=LINE,width=3,fill="white")
-    d.text(55,270,"업무 가이드",42,bold=True)
-    d.text(1225,280,"화면 구성 예시",32,MUTED)
-    d.draw.line((50,340,1550,340),fill=LINE,width=2)
-    d.draw.line((480,365,480,765),fill=LINE,width=2)
-    d.text(55,375,"적용 조건",36,bold=True)
-    d.text(55,440,"사업장  A\n업무 대상  선택값\n기준 시점  요청일",33)
-    d.text(55,645,"적용 근거",36,bold=True)
-    d.text(55,705,"문서 개정과 조항 보기",32,TEAL)
-    d.text(530,375,"다음 단계와 확인 항목",36,bold=True)
-    for y,txt,checked in [(450,"담당 역할 확인",True),(515,"필수 증빙 첨부",False),(580,"예외 적용 여부 확인",False)]:
+    d=Diagram(790)
+    screen_header(d,"내 업무 가이드")
+    d.text(50,190,"품질 검토 요청",42,bold=True)
+    for x,w,label in [(50,350,"사업장  A"),(430,430,"제품  P-100"),(890,650,"요청 유형  공정변경")]:
+        d.draw.rounded_rectangle((x,250,x+w,310),radius=6,outline=LINE,width=2,fill="white")
+        d.text(x+15,265,label,30)
+        d.draw.polygon([(x+w-35,275),(x+w-15,275),(x+w-25,286)],fill=MUTED)
+    d.draw.line((50,325,1550,325),fill=LINE,width=2)
+    d.draw.line((480,350,480,715),fill=LINE,width=2)
+    d.text(50,360,"적용 절차",34,bold=True)
+    d.text(50,415,"Q-01 / R4\n근거  3.2 조항",33)
+    d.text(50,510,"원문 보기",29,TEAL)
+    d.text(50,550,"검토 역할",34,bold=True)
+    d.text(50,605,"품질 담당 · 공정 담당\n담당자 매핑 확인",31)
+    d.text(530,360,"필수 증빙",36,bold=True)
+    for y,txt,checked in [(435,"검사성적서  첨부 완료",True),(510,"변경검토서  미첨부",False)]:
         d.draw.rectangle((535,y,565,y+30),outline=TEAL,width=3)
         if checked:d.draw.line([(540,y+15),(549,y+25),(562,y+5)],fill=TEAL,width=4)
         d.text(590,y-2,txt,34)
-    d.text(530,675,"미입력 증빙을 확인한 뒤 요청을 승인합니다",32,AMBER)
-    d.text(530,738,"적용 오류 신고  ·  담당 오류 / 누락 / 예외",31,TEAL)
+    button(d,1190,490,320,"파일 첨부")
+    d.text(530,595,"변경검토서를 첨부하면 검토 요청이 가능합니다",31,AMBER)
+    button(d,530,660,240,"초안 저장")
+    button(d,800,660,280,"검토 요청",disabled=True)
+    d.text(1110,685,"적용 오류 신고",32,TEAL)
     d.save("03-journey")
+
+
+def screen_header(d, active):
+    d.draw.rounded_rectangle((20,20,1580,d.image.height-20),radius=12,outline=LINE,width=3,fill="white")
+    d.text(50,50,"G-HeSS / 업무지식",40,bold=True)
+    d.text(1190,60,"가상 데이터 예시",30,MUTED)
+    for x,name in [(50,"내 업무 가이드"),(520,"개정 영향 검토"),(1030,"지식 운영 관리")]:
+        d.text(x,120,name,34,TEAL if active==name else MUTED,bold=active==name)
+    d.draw.line((50,170,1550,170),fill=LINE,width=2)
+
+
+def button(d,x,y,w,label,disabled=False):
+    d.draw.rounded_rectangle((x,y,x+w,y+70),radius=10,fill="#EFF1F2" if disabled else AQUA,
+                            outline=LINE if disabled else TEAL,width=2)
+    d.text(x+w/2,y+18,label,30,MUTED if disabled else TEAL,center=True)
+
+
+def change_review():
+    d=Diagram(850)
+    screen_header(d,"개정 영향 검토")
+    d.text(50,205,"절차서 Q-01  R3 → R4",40,bold=True)
+    d.text(1110,215,"상태  승인 대기",32,AMBER)
+    d.text(50,280,"적용 범위  사업장 A / 공정변경 요청",34)
+    for x,title in [(50,"변경 전 R3"),(830,"변경 후 R4")]:
+        d.text(x,365,title,35,bold=True)
+    d.draw.line((780,350,780,550),fill=LINE,width=2)
+    d.text(50,430,"증빙  검사성적서\n검토  품질 담당",33)
+    d.text(830,430,"증빙  검사성적서 + 변경검토서\n검토  품질 담당 + 공정 담당",33,TEAL)
+    d.draw.line((50,550,1550,550),fill=LINE,width=2)
+    d.text(50,585,"영향 결과",35,bold=True)
+    d.text(330,585,"공정변경 체크리스트에 증빙·검토 역할 추가",32)
+    d.text(330,640,"진행 중 요청은 계속·보류·전환 여부 확인",32,AMBER)
+    button(d,50,735,240,"원문 비교")
+    button(d,750,735,240,"수정 요청")
+    button(d,1020,735,210,"보류")
+    button(d,1260,735,270,"지식 승인")
+    d.save("08-change-review")
+
+
+def knowledge_operations():
+    d=Diagram(920)
+    screen_header(d,"지식 운영 관리")
+    d.text(50,205,"문서와 처리 상태",38,bold=True)
+    d.text(50,270,"조회 조건  업무 / 개정 / 상태 / 담당자",31,MUTED)
+    cols=[50,320,600,960,1280]
+    for x,t in zip(cols,["문서","개정","처리 상태","검수 역할","배포 상태"]):d.text(x,340,t,31,bold=True)
+    d.draw.line((50,390,1550,390),fill=LINE,width=2)
+    for x,t in zip(cols,["Q-01","R4","검수 대기","품질 담당","미배포"]):d.text(x,415,t,33,TEAL)
+    for x,t in zip(cols,["Q-01","R3","승인 완료","품질 담당","사용 중"]):d.text(x,480,t,33)
+    d.draw.line((50,540,1550,540),fill=LINE,width=2)
+    d.text(50,580,"Q-01 / R4  추출 후보 상세",35,bold=True)
+    d.text(50,640,"원문 3.2\n공정변경 시 변경검토서 첨부",31)
+    d.arrow([(650,685),(810,685)])
+    d.text(850,635,"적용 조건  요청 유형 = 공정변경\n필수 증빙  변경검토서",31)
+    button(d,50,765,240,"원문 열기")
+    button(d,320,765,240,"후보 수정")
+    button(d,1030,765,470,"개정 영향 검토로 이동")
+    d.text(50,865,"후보 → 검수 → 승인 → 시행일 배포 → 반영 확인",29,MUTED)
+    d.save("09-knowledge-operations")
 
 
 def lifecycle():
@@ -153,7 +214,7 @@ def architecture():
     for y,t,sub in [(90,"현재 사용자 화면","가이드 · 체크리스트"),(300,"현재 에이전트","승인 지식 조회"),(510,"허용된 연계 API","사용자 승인 후 요청")]:
         d.node(1210,y,370,155,t,sub)
         d.arrow([(1110,y+77),(1210,y+77)])
-    d.text(800,705,"별도 그래프 DB와 큐 없이 시작  ·  가용 DB의 영속 저장 기능은 사전 확인",31,MUTED,center=True)
+    d.text(800,705,"승인 지식과 변경 이력을 기준으로 조회·검수·배포 기능 연결",31,MUTED,center=True)
     d.save("05-architecture")
 
 
@@ -197,8 +258,8 @@ def main():
     parser.add_argument('--font',type=Path,default=FONT)
     args=parser.parse_args()
     FONT=args.font
-    for build in (overview,knowledge,journey,lifecycle,architecture,choices,sparql):build()
-    print(f"Saved 7 diagrams to {OUT}")
+    for build in (overview,knowledge,journey,change_review,knowledge_operations,architecture,choices,sparql):build()
+    print(f"Saved 8 proposal visuals to {OUT}")
 
 
 if __name__ == '__main__':
