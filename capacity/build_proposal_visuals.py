@@ -58,18 +58,18 @@ class Diagram:
 
 def overview():
     d=Diagram(640)
-    for x,label in [(210,"원천 정보"),(800,"업무지식"),(1390,"현업 활용")]:
+    for x,label in [(210,"원천 정보"),(800,"공통 승인 지식"),(1390,"G-HeSS 활용")]:
         d.text(x,15,label,36,bold=True,center=True)
     d.node(20,95,380,150,"문서와 개정","절차 · 기준 · 시행일")
     d.node(20,305,380,150,"현장 수정 요청","누락 · 예외 · 담당 오류")
-    d.node(540,95,520,360,"승인된 업무지식","적용 조건과 근거 연결\n\n변경안 검토 → 책임자 승인\n\n버전과 이력 관리",AQUA,TEAL)
-    d.node(1200,95,380,150,"업무 가이드","담당 · 순서 · 증빙")
-    d.node(1200,305,380,150,"체크리스트와 AI","확인 항목 · 요청 초안")
+    d.node(540,95,520,360,"온톨로지와 설명","조건 · 역할 · 절차 · 근거\n\nWiki와 규칙을 함께 검토\n\n동일 승인본과 배포 버전",AQUA,TEAL)
+    for y,t,sub in [(70,"업무 Wiki","업무 설명과 개정 이력"),(235,"전용 에이전트","조건 질문과 근거 답변"),(400,"업무 가이드","증빙 확인과 요청 초안")]:
+        d.node(1200,y,380,135,t,sub)
+        d.arrow([(1060,275),(1120,275),(1120,y+67),(1200,y+67)])
     for y in (170,380):
         d.arrow([(400,y),(540,y)])
-        d.arrow([(1060,y),(1200,y)])
-    d.arrow([(1390,455),(1390,545),(210,545),(210,455)],TEAL)
-    d.text(800,570,"사용 중 발견한 오류를 다음 검토로 연결",34,TEAL,center=True)
+    d.arrow([(1390,535),(1390,570),(210,570),(210,455)],TEAL)
+    d.text(800,595,"질문과 현장 수정 제안을 다음 검토로 연결",32,TEAL,center=True)
     d.save("01-overview")
 
 
@@ -123,8 +123,8 @@ def screen_header(d, active):
     d.draw.rounded_rectangle((20,20,1580,d.image.height-20),radius=12,outline=LINE,width=3,fill="white")
     d.text(50,50,"G-HeSS / 업무지식",40,bold=True)
     d.text(1190,60,"가상 데이터 예시",30,MUTED)
-    for x,name in [(50,"내 업무 가이드"),(520,"개정 영향 검토"),(1030,"지식 운영 관리")]:
-        d.text(x,120,name,34,TEAL if active==name else MUTED,bold=active==name)
+    for x,name in [(50,"업무 Wiki"),(320,"업무지식 AI"),(620,"내 업무 가이드"),(945,"개정 영향 검토"),(1270,"지식 운영 관리")]:
+        d.text(x,120,name,30,TEAL if active==name else MUTED,bold=active==name)
     d.draw.line((50,170,1550,170),fill=LINE,width=2)
 
 
@@ -147,8 +147,8 @@ def change_review():
     d.text(830,430,"증빙  검사성적서 + 변경검토서\n검토  품질 담당 + 공정 담당",33,TEAL)
     d.draw.line((50,550,1550,550),fill=LINE,width=2)
     d.text(50,585,"영향 결과",35,bold=True)
-    d.text(330,585,"공정변경 체크리스트에 증빙·검토 역할 추가",32)
-    d.text(330,640,"진행 중 요청은 계속·보류·전환 여부 확인",32,AMBER)
+    d.text(330,585,"Wiki 준비 서류 문단 + 증빙·검토 규칙 갱신",32)
+    d.text(330,640,"동일 변경 묶음 승인  /  진행 중 요청은 별도 확인",32,AMBER)
     button(d,50,735,240,"원문 비교")
     button(d,750,735,240,"수정 요청")
     button(d,1020,735,210,"보류")
@@ -201,17 +201,17 @@ def lifecycle():
 def architecture():
     d=Diagram(740)
     d.text(195,15,"사내 자원 재사용",36,bold=True,center=True)
-    for y,t,sub in [(90,"문서와 검색","파싱 결과 · Milvus"),(300,"가용 업무 DB","승인 · 이력 · 관계"),(510,"사내 LLM","추출 후보 · 설명")]:
+    for y,t,sub in [(90,"문서와 검색","파싱 결과 · Milvus"),(300,"가용 저장소","승인 · Wiki · 관계"),(510,"AI 처리 기능","설명 초안 · 변경 후보")]:
         d.node(20,y,350,155,t,sub)
     d.draw.rounded_rectangle((460,90,1110,665),radius=18,outline=TEAL,width=4,fill="white")
-    d.text(785,125,"FastAPI 업무 모듈",44,bold=True,center=True)
+    d.text(785,125,"업무지식 서비스",44,bold=True,center=True)
     d.text(785,195,"기존 배포 환경에 추가",32,MUTED,center=True)
     for y,t,desc in [(270,"조회와 가이드","권한 · 적용 조건 확인"),(405,"검수와 승인","변경안 · 근거 · 버전"),(540,"변경 처리 작업","제한된 시간대와 동시성")]:
         d.node(495,y,580,110,t,"",AQUA,TEAL)
         d.text(785,y+68,desc,28,MUTED,center=True)
     for y in (167,377,587):d.arrow([(370,y),(460,y)])
     d.arrow([(460,377),(370,377)])
-    for y,t,sub in [(90,"현재 사용자 화면","가이드 · 체크리스트"),(300,"현재 에이전트","승인 지식 조회"),(510,"허용된 연계 API","사용자 승인 후 요청")]:
+    for y,t,sub in [(90,"G-HeSS 화면","Wiki · 업무 가이드"),(300,"업무지식 에이전트","조건 확인 · 근거 답변"),(510,"허용된 연계 API","사용자 승인 후 요청")]:
         d.node(1210,y,370,155,t,sub)
         d.arrow([(1110,y+77),(1210,y+77)])
     d.text(800,705,"승인 지식과 변경 이력을 기준으로 조회·검수·배포 기능 연결",31,MUTED,center=True)
@@ -238,18 +238,91 @@ def sparql():
     d.text(30,10,"별도 서버가 어려운 경우",38,bold=True)
     d.draw.rounded_rectangle((20,80,1580,360),radius=16,outline=TEAL,width=3,fill="white")
     d.text(55,105,"동일 앱 배포 환경",31,TEAL)
-    d.node(60,175,350,140,"FastAPI 업무 API","권한 · 질의 템플릿")
+    d.node(60,175,350,140,"업무지식 API","권한 · 질의 템플릿")
     d.node(580,175,420,140,"RDFLib","읽기 전용 SPARQL",AQUA,TEAL)
     d.node(1170,175,370,140,"승인 RDF 데이터","선정 업무만 적재")
     d.arrow([(410,245),(580,245)])
     d.arrow([(1170,245),(1000,245)])
     d.text(800,390,"영속 저장 → 버전 발행 → 프로세스별 로드  ·  승인 원본은 별도 보관",31,MUTED,center=True)
     d.text(30,475,"별도 실행 자원이 허용되는 경우",38,bold=True)
-    d.node(20,550,500,105,"FastAPI 업무 API")
+    d.node(20,550,500,105,"업무지식 API")
     d.node(990,550,590,105,"Fuseki + 영속 저장")
     d.arrow([(520,600),(990,600)],AMBER)
     d.text(755,550,"HTTP / SPARQL",31,AMBER,center=True)
     d.save("07-sparql")
+
+
+def wiki():
+    d=Diagram(820)
+    screen_header(d,"업무 Wiki")
+    d.text(50,200,"공정변경 검토",44,bold=True)
+    d.text(1070,210,"승인본 R4  /  배포 완료",30,TEAL)
+    d.text(50,270,"적용  사업장 A · 공정변경  |  시행 2026-11-18 · Q-01 R4",31,MUTED)
+    d.draw.line((50,330,1550,330),fill=LINE,width=2)
+    d.draw.line((1030,350,1030,670),fill=LINE,width=2)
+    d.text(50,365,"준비 서류",34,bold=True)
+    d.text(50,420,"검사성적서와 변경검토서를 준비합니다.\n공정변경 유형에 적용되는 필수 증빙입니다.",32)
+    d.text(50,530,"근거  Q-01 / R4 / 3.2 조항  ·  원문 열기",30,TEAL)
+    d.text(50,595,"검토 역할  품질 담당 · 공정 담당",32)
+    d.text(1080,365,"관련 지식",34,bold=True)
+    d.text(1080,420,"변경검토서 작성 안내\n품질 검토 용어\nR3 → R4 변경 이력",30,TEAL)
+    d.text(1080,595,"예외는 원문 기준 확인",28,MUTED)
+    button(d,50,710,310,"이 업무 질문하기")
+    button(d,390,710,330,"업무 가이드 열기")
+    button(d,1240,710,280,"수정 제안")
+    d.save("10-wiki")
+
+
+def agent():
+    d=Diagram(820)
+    screen_header(d,"업무지식 AI")
+    d.text(50,205,"업무지식 에이전트",40,bold=True)
+    d.text(50,280,"질문   공정변경 검토에 무엇이 필요한가요?",34)
+    d.text(50,340,"조건 확인   어느 사업장과 제품에 적용하시나요?",32,TEAL)
+    for x,w,label in [(50,330,"사업장 A"),(410,330,"제품 P-100"),(770,760,"기준일 2026-11-18 / R4 확인")]:
+        d.draw.rounded_rectangle((x,400,x+w,460),radius=8,outline=LINE,width=2,fill=PALE)
+        d.text(x+20,417,label,29)
+    d.text(50,505,"안내   검사성적서와 변경검토서가 필요합니다.",34,bold=True)
+    d.text(150,562,"품질 담당과 공정 담당의 검토를 확인하세요.",32)
+    d.text(50,625,"근거   Q-01 / R4 / 3.2 조항  ·  공정변경 검토 Wiki",30,TEAL)
+    button(d,50,710,330,"업무 가이드 열기")
+    button(d,410,710,310,"개정 차이 보기")
+    button(d,1240,710,280,"수정 제안")
+    d.save("11-agent")
+
+
+def neo4j_example():
+    d=Diagram(680)
+    d.text(800,10,"질문  이 조항의 개정으로 어떤 업무지식이 달라지는가",36,bold=True,center=True)
+    d.node(20,115,360,150,"근거 조항","Q-01 / R4 / 3.2")
+    d.node(600,115,400,150,"적용 규칙","사업장 A · 공정변경",AQUA,TEAL)
+    d.node(1220,115,360,150,"필수 증빙","변경검토서")
+    d.arrow([(600,190),(380,190)])
+    d.text(490,140,"근거로 함",28,MUTED,center=True)
+    d.arrow([(1000,190),(1220,190)])
+    d.text(1110,140,"필요로 함",28,MUTED,center=True)
+    d.node(310,400,440,150,"Wiki 문단","준비 서류 안내")
+    d.node(890,400,440,150,"체크리스트","필수 첨부 항목")
+    d.arrow([(750,265),(750,330),(530,330),(530,400)],TEAL)
+    d.arrow([(850,265),(850,330),(1110,330),(1110,400)],TEAL)
+    d.text(800,350,"연결된 표시 항목",28,TEAL,center=True)
+    d.text(800,610,"Cypher 조회 → 영향 목록 표시 → 원문·변경안 검토",34,bold=True,center=True)
+    d.save("12-neo4j")
+
+
+def rdf_query():
+    d=Diagram(670)
+    d.text(800,15,"하나의 규칙을 여러 RDF 문장으로 표현",38,bold=True,center=True)
+    d.node(20,185,360,150,"규칙 R-104","Q-01 R4의 적용 규칙",AQUA,TEAL)
+    for y,rel,value in [(85,"적용 사업장","사업장 A"),(195,"요청 유형","공정변경"),(305,"필수 증빙","변경검토서"),(415,"근거 조항","Q-01 / R4 / 3.2")]:
+        d.arrow([(380,260),(475,260),(475,y+42),(1000,y+42)])
+        d.text(700,y+6,rel,30,TEAL,center=True)
+        d.draw.rounded_rectangle((1000,y,1580,y+85),radius=10,fill=PALE,outline=LINE,width=2)
+        d.text(1290,y+23,value,32,center=True)
+    d.draw.line((20,545,1580,545),fill=LINE,width=2)
+    d.text(30,575,"조회 조건  사업장 A + 공정변경 + 유효 승인본",32,bold=True)
+    d.text(30,625,"SPARQL 결과  변경검토서와 근거 → 증빙 체크리스트와 답변",32,TEAL)
+    d.save("13-rdf-query")
 
 
 def main():
@@ -258,8 +331,8 @@ def main():
     parser.add_argument('--font',type=Path,default=FONT)
     args=parser.parse_args()
     FONT=args.font
-    for build in (overview,knowledge,journey,change_review,knowledge_operations,architecture,choices,sparql):build()
-    print(f"Saved 8 proposal visuals to {OUT}")
+    for build in (overview,knowledge,journey,change_review,knowledge_operations,architecture,choices,sparql,wiki,agent,neo4j_example,rdf_query):build()
+    print(f"Saved 12 proposal visuals to {OUT}")
 
 
 if __name__ == '__main__':
