@@ -58,13 +58,13 @@ class Diagram:
 
 def overview():
     d=Diagram(700)
-    for x,label in [(185,"원천과 현업 기준"),(810,"핵심 제공 범위"),(1430,"서비스 확장")]:
+    for x,label in [(185,"기존 문서 관리"),(810,"핵심 제공 범위"),(1430,"서비스 확장")]:
         d.text(x,15,label,34,bold=True,center=True)
-    d.node(20,145,330,145,"문서와 개정","절차 · 규격 · 근거")
-    d.node(20,395,330,145,"현업 검토","정의 · 조건 · 예외")
+    d.node(20,145,330,145,"G-HeSS","표준 제정 · 개정")
+    d.node(20,395,330,145,"현업 검수","추출 · 매핑 확인")
     d.draw.rounded_rectangle((440,80,1180,580),radius=18,outline=TEAL,width=4,fill="white")
     d.text(810,110,"온톨로지 구축 기반",44,bold=True,center=True)
-    for y,t,sub in [(190,"공통 지식 자산","개념 · 관계 · 조건 · 근거"),(320,"구축과 지속 운영","생성 · 검수 · 승인 · 갱신"),(450,"배포와 공통 조회","같은 식별자와 승인 버전 활용")]:
+    for y,t,sub in [(190,"공통 지식 자산","개념 · 관계 · 조건 · 근거"),(320,"구축과 지속 운영","추출 · 검수 · 지식 반영"),(450,"배포와 공통 조회","같은 식별자와 지식 버전 활용")]:
         d.node(480,y,660,115,t,"",AQUA,TEAL)
         d.text(810,y+72,sub,30,MUTED,center=True)
     for y,t in [(130,"전용 에이전트"),(300,"업무 가이드"),(470,"영향·기준 조회")]:
@@ -85,7 +85,7 @@ def knowledge():
     d.text(500,158,"적용 규칙",28,MUTED,center=True)
     d.arrow([(1010,208),(1190,208)])
     d.text(1100,158,"필요로 함",28,MUTED,center=True)
-    for x,t,sub in [(20,"적용 조건","사업장 A / 유효기간"),(590,"원문 근거","Q-01 / R4 / 3.2"),(1190,"관리 상태","검수 · 승인 / 배포 버전")]:
+    for x,t,sub in [(20,"적용 조건","사업장 A / 유효기간"),(590,"G-HeSS 근거","Q-01 / R4 / 3.2"),(1190,"지식 반영 상태","검수 · 승인 / 배포 버전")]:
         d.node(x,420,390 if x!=590 else 420,145,t,sub)
     for x in (215,800,1385):d.arrow([(800,285),(800,355),(x,355),(x,420)],TEAL)
     d.text(800,635,"공통 식별자와 승인 기록 → 조회 API → 여러 서비스에서 재사용",32,bold=True,center=True)
@@ -124,7 +124,7 @@ def screen_header(d, active, management=False):
     d.draw.rounded_rectangle((20,20,1580,d.image.height-20),radius=12,outline=LINE,width=3,fill="white")
     d.text(50,50,"G-HeSS / 온톨로지 관리" if management else "G-HeSS / 업무지식",40,bold=True)
     d.text(1190,60,"가상 데이터 예시",30,MUTED)
-    tabs=[(50,"개념과 관계"),(420,"문서와 근거"),(800,"개정 검수"),(1190,"배포 이력")] if management else [(50,"업무지식 AI"),(420,"내 업무 가이드"),(800,"개정 차이 조회"),(1190,"수정 제안")]
+    tabs=[(50,"개념과 관계"),(420,"원문과 근거"),(800,"지식 변경 검수"),(1190,"지식 배포 이력")] if management else [(50,"업무지식 AI"),(420,"내 업무 가이드"),(800,"개정 차이 조회"),(1190,"수정 제안")]
     for x,name in tabs:
         d.text(x,120,name,32,TEAL if active==name else MUTED,bold=active==name)
     d.draw.line((50,170,1550,170),fill=LINE,width=2)
@@ -138,11 +138,11 @@ def button(d,x,y,w,label,disabled=False):
 
 def change_review():
     d=Diagram(850)
-    screen_header(d,"개정 검수",management=True)
-    d.text(50,205,"절차서 Q-01  R3 → R4",40,bold=True)
-    d.text(1110,215,"상태  승인 대기",32,AMBER)
+    screen_header(d,"지식 변경 검수",management=True)
+    d.text(50,205,"Q-01  R3 → R4 / 원문 확정",40,bold=True)
+    d.text(1080,215,"지식 상태  검수 대기",31,AMBER)
     d.text(50,280,"적용 범위  사업장 A / 공정변경 요청",34)
-    for x,title in [(50,"변경 전 R3"),(830,"변경 후 R4")]:
+    for x,title in [(50,"R3 기반 지식"),(830,"R4 추출 후보")]:
         d.text(x,365,title,35,bold=True)
     d.draw.line((780,350,780,550),fill=LINE,width=2)
     d.text(50,430,"증빙  검사성적서\n검토  품질 담당",33)
@@ -150,11 +150,11 @@ def change_review():
     d.draw.line((50,550,1550,550),fill=LINE,width=2)
     d.text(50,585,"영향 결과",35,bold=True)
     d.text(330,585,"필수 증빙 관계 + 검토 역할 + 조건부 규칙 갱신",32)
-    d.text(330,640,"변경 묶음 승인 → 조회 데이터 준비 → 배포 버전 전환",32,AMBER)
+    d.text(330,640,"원문 R4 → 추출·매핑 검수 → 지식 K-014 반영",32,AMBER)
     button(d,50,735,240,"원문 비교")
-    button(d,750,735,240,"수정 요청")
+    button(d,750,735,240,"후보 수정")
     button(d,1020,735,210,"보류")
-    button(d,1260,735,270,"지식 승인")
+    button(d,1260,735,270,"반영 승인")
     d.save("08-change-review")
 
 
@@ -164,19 +164,19 @@ def knowledge_operations():
     d.text(50,205,"C-104  공정변경",38,bold=True)
     d.text(50,270,"유형  업무 유형    별칭  공정 변경    담당  품질 담당",31,MUTED)
     cols=[50,310,660,1020,1310]
-    for x,t in zip(cols,["관계","대상","조건","근거","상태"]):d.text(x,340,t,31,bold=True)
+    for x,t in zip(cols,["관계","대상","조건","근거","지식 상태"]):d.text(x,340,t,31,bold=True)
     d.draw.line((50,390,1550,390),fill=LINE,width=2)
     for x,t in zip(cols,["필수 증빙","변경검토서","사업장 A","Q-01 R4","검수 대기"]):d.text(x,415,t,31,TEAL)
-    for x,t in zip(cols,["필수 증빙","검사성적서","사업장 A","Q-01 R3","승인"]):d.text(x,480,t,31)
+    for x,t in zip(cols,["필수 증빙","검사성적서","사업장 A","Q-01 R3","반영 완료"]):d.text(x,480,t,31)
     d.draw.line((50,540,1550,540),fill=LINE,width=2)
     d.text(50,580,"R-104  관계 후보와 근거",35,bold=True)
-    d.text(50,640,"원문 3.2\n공정변경 시 변경검토서 첨부",31)
+    d.text(50,640,"확정 원문  Q-01 R4 / 3.2\n공정변경 시 변경검토서 첨부",31)
     d.arrow([(650,685),(810,685)])
     d.text(850,635,"적용 조건  요청 유형 = 공정변경\n필수 증빙  변경검토서",31)
     button(d,50,765,240,"근거 보기")
     button(d,320,765,240,"후보 수정")
-    button(d,1030,765,470,"개정 검수로 이동")
-    d.text(50,865,"후보 → 검수 → 승인 → 시행일 배포 → 반영 확인",29,MUTED)
+    button(d,1030,765,470,"지식 변경 검수로 이동")
+    d.text(50,855,"확정 원문 → 추출 후보 → 지식 검수 → 온톨로지 반영",29,MUTED)
     d.save("09-knowledge-operations")
 
 
@@ -203,20 +203,20 @@ def lifecycle():
 def architecture():
     d=Diagram(740)
     d.text(195,15,"사내 자원 재사용",36,bold=True,center=True)
-    for y,t,sub in [(90,"문서와 검색","파싱 결과 · Milvus"),(300,"가용 저장소","정의 · 관계 · 이력"),(510,"AI 처리 기능","개념 · 관계 변경 후보")]:
+    for y,t,sub in [(90,"G-HeSS 문서","확정본 · 개정 · 시행일"),(300,"기존 검색·저장","파싱 결과 · Milvus"),(510,"AI 처리 기능","개념 · 관계 변경 후보")]:
         d.node(20,y,350,155,t,sub)
     d.draw.rounded_rectangle((460,90,1110,665),radius=18,outline=TEAL,width=4,fill="white")
     d.text(785,125,"온톨로지 구축 기반",44,bold=True,center=True)
     d.text(785,195,"기존 배포 환경에 추가",32,MUTED,center=True)
-    for y,t,desc in [(270,"지식 생성과 갱신","LLM Wiki · 개념과 관계"),(405,"검수와 배포","근거 · 승인 · 버전"),(540,"공통 조회 인터페이스","권한 · 조건 · 근거 반환")]:
+    for y,t,desc in [(270,"지식 생성과 갱신","LLM Wiki · 개념과 관계"),(405,"지식 검수와 배포","추출 · 매핑 · 지식 버전"),(540,"공통 조회 인터페이스","권한 · 조건 · 근거 반환")]:
         d.node(495,y,580,110,t,"",AQUA,TEAL)
         d.text(785,y+68,desc,28,MUTED,center=True)
     for y in (167,377,587):d.arrow([(370,y),(460,y)])
     d.arrow([(460,377),(370,377)])
-    for y,t,sub in [(90,"운영 관리 화면","개념 · 관계 · 개정 검수"),(300,"단계별 조회 구성","파일 기반 → 서버 확장"),(510,"활용 서비스","선정 사례부터 연결")]:
+    for y,t,sub in [(90,"운영 관리 화면","개념 · 관계 · 지식 검수"),(300,"단계별 조회 구성","파일 기반 → 서버 확장"),(510,"활용 서비스","선정 사례부터 연결")]:
         d.node(1210,y,370,155,t,sub)
         d.arrow([(1110,y+77),(1210,y+77)])
-    d.text(800,705,"문서 검색과 원문은 기존 자원 활용  ·  승인 지식과 조회 기능을 공통 제공",31,MUTED,center=True)
+    d.text(800,705,"G-HeSS는 표준 문서 제정·개정  ·  온톨로지 기반은 확정 문서의 지식 반영",31,MUTED,center=True)
     d.save("05-architecture")
 
 
@@ -235,7 +235,7 @@ def choices():
     d.text(250,430,"선정 업무부터 구축",31,TEAL,center=True)
     d.text(800,430,"명시적인 조건·관계 조회",31,NAVY,center=True)
     d.draw.line((20,545,1580,545),fill=LINE,width=2)
-    d.text(800,575,"공통으로 유지  개념 ID · 관계 의미 · 근거 · 검수와 승인 · 배포 버전",31,bold=True,center=True)
+    d.text(800,575,"공통으로 유지  개념 ID · 관계 의미 · 근거 · 지식 검수 · 배포 버전",31,bold=True,center=True)
     d.text(800,630,"LLM Wiki는 이후 단계에서도 지식 작성·갱신에 활용",31,MUTED,center=True)
     d.save("06-choices")
 
@@ -250,7 +250,7 @@ def sparql():
     d.node(1170,175,370,140,"승인 RDF 파일","Turtle · 배포 버전")
     d.arrow([(410,245),(580,245)])
     d.arrow([(1170,245),(1000,245)])
-    d.text(800,390,"영속 저장 → 버전 발행 → 프로세스별 로드  ·  승인 원본은 별도 보관",31,MUTED,center=True)
+    d.text(800,390,"영속 저장 → 지식 버전 발행 → 프로세스별 로드  ·  지식 기록은 별도 보관",31,MUTED,center=True)
     d.text(30,475,"3단계  RDF·SPARQL을 유지하는 Fuseki 확장",38,bold=True)
     d.node(20,550,500,105,"업무지식 API")
     d.node(990,550,590,105,"Fuseki + 영속 저장")
@@ -261,19 +261,19 @@ def sparql():
 
 def wiki():
     d=Diagram(700)
-    d.text(800,10,"문서에서 개념과 관계를 축적하는 LLM Wiki 적용안",38,bold=True,center=True)
-    d.node(20,115,360,150,"원문과 개정","원본 보존 · 조항 식별")
+    d.text(800,10,"확정 문서에서 개념과 관계를 축적하는 LLM Wiki 적용안",38,bold=True,center=True)
+    d.node(20,115,360,150,"G-HeSS 원문","확정 개정 · 시행일")
     d.node(20,390,360,150,"관리 규칙","유형 · 병합 · 갱신 기준")
     d.draw.rounded_rectangle((510,115,1110,540),radius=16,outline=TEAL,width=3,fill=AQUA)
     d.text(810,140,"LLM Wiki 지식 항목",40,bold=True,center=True)
     d.text(550,215,"개념 C-104  공정변경\n정의 · 별칭 · 개념 유형\n규칙 R-104  필수 증빙 관계\n증빙 변경검토서 / 조건 사업장 A\n근거  Q-01 / R4 / 3.2\n개정 · 승인 상태 · 변경 이력",31)
-    d.node(1240,115,340,150,"검수와 승인","의미 · 근거 · 충돌")
+    d.node(1240,115,340,150,"지식 검수","추출 · 매핑 확인")
     d.node(1240,390,340,150,"조회 데이터","승인 관계와 조건")
     for y in (190,465):d.arrow([(380,y),(510,y)])
     d.arrow([(1110,190),(1240,190)],TEAL)
     d.arrow([(1410,265),(1410,390)],TEAL)
-    d.text(800,590,"원문 개정 → 영향 항목 갱신 → 차이 검토 → 승인 버전 반영",32,bold=True,center=True)
-    d.text(800,645,"본문과 구조화 필드 보관 → 승인본 발행 → 단계별 조회 데이터 생성",30,MUTED,center=True)
+    d.text(800,590,"확정 문서 수신 → 영향 항목 갱신 → 지식 검수 → 조회 반영",32,bold=True,center=True)
+    d.text(800,645,"지식 기록과 구조화 필드 보관 → 지식 버전 발행 → 조회 데이터 생성",30,MUTED,center=True)
     d.save("10-wiki")
 
 
