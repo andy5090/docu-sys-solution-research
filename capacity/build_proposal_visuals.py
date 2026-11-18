@@ -67,64 +67,57 @@ def overview():
     for y,t,sub in [(190,"공통 지식 자산","개념 · 관계 · 조건 · 근거"),(320,"구축과 지속 운영","추출 · 검수 · 지식 반영"),(450,"배포와 공통 조회","같은 식별자와 지식 버전 활용")]:
         d.node(480,y,660,115,t,"",AQUA,TEAL)
         d.text(810,y+72,sub,30,MUTED,center=True)
-    for y,t in [(130,"전용 에이전트"),(300,"업무 가이드"),(470,"영향·기준 조회")]:
+    for y,t in [(130,"전용 에이전트"),(300,"연계 분석"),(470,"능동적 점검")]:
         d.node(1280,y,300,105,t)
         d.arrow([(1180,330),(1230,330),(1230,y+52),(1280,y+52)])
     for y in (217,467):d.arrow([(350,y),(440,y)],TEAL)
-    d.text(800,625,"공통 지식을 먼저 구축하고  ·  활용 서비스는 선정 범위에서 연결",32,bold=True,center=True)
+    d.text(800,625,"온톨로지 기반 구축 + 고객 아이디어 수집 → 선정 사례 검증 → 서비스 확장",32,bold=True,center=True)
     d.save("01-overview")
 
 
 def knowledge():
     d=Diagram(700)
-    d.text(800,10,"개념과 관계의 의미를 근거와 함께 관리",38,bold=True,center=True)
-    d.node(20,130,390,155,"개념 C-104","공정변경 / 정의 · 별칭")
-    d.node(590,130,420,155,"규칙 R-104","필수 증빙 관계",AQUA,TEAL)
-    d.node(1190,130,390,155,"개념 D-201","변경검토서")
+    d.text(800,10,"용어의 정의와 문서의 참조를 근거와 함께 관리",38,bold=True,center=True)
+    d.node(20,130,390,155,"용어 A","정의 · 별칭 · 용어 ID")
+    d.node(590,130,420,155,"문서 01","R4 / 2절 용어 설명",AQUA,TEAL)
+    d.node(1190,130,390,155,"문서 02","문서 01을 명시적 참조")
     d.arrow([(410,208),(590,208)])
-    d.text(500,158,"적용 규칙",28,MUTED,center=True)
-    d.arrow([(1010,208),(1190,208)])
-    d.text(1100,158,"필요로 함",28,MUTED,center=True)
-    for x,t,sub in [(20,"적용 조건","사업장 A / 유효기간"),(590,"G-HeSS 근거","Q-01 / R4 / 3.2"),(1190,"지식 반영 상태","검수 · 승인 / 배포 버전")]:
+    d.text(500,158,"정의된 곳",28,MUTED,center=True)
+    d.arrow([(1190,208),(1010,208)])
+    d.text(1100,158,"참조함",28,MUTED,center=True)
+    for x,t,sub in [(20,"공통 식별자","용어 ID · 문서 ID"),(590,"관계의 근거","문서 개정 · 원문 위치"),(1190,"지식 반영 상태","검수 결과 · 배포 버전")]:
         d.node(x,420,390 if x!=590 else 420,145,t,sub)
     for x in (215,800,1385):d.arrow([(800,285),(800,355),(x,355),(x,420)],TEAL)
-    d.text(800,635,"공통 식별자와 승인 기록 → 조회 API → 여러 서비스에서 재사용",32,bold=True,center=True)
+    d.text(800,635,"명시적 참조는 연결로 관리  ·  문장 유사성은 관련 후보로 구분",32,bold=True,center=True)
     d.save("02-knowledge")
 
 
 def journey():
-    d=Diagram(790)
-    screen_header(d,"내 업무 가이드")
-    d.text(50,190,"품질 검토 요청",42,bold=True)
-    for x,w,label in [(50,350,"사업장  A"),(430,430,"제품  P-100"),(890,650,"요청 유형  공정변경")]:
-        d.draw.rounded_rectangle((x,250,x+w,310),radius=6,outline=LINE,width=2,fill="white")
-        d.text(x+15,265,label,30)
-        d.draw.polygon([(x+w-35,275),(x+w-15,275),(x+w-25,286)],fill=MUTED)
-    d.draw.line((50,325,1550,325),fill=LINE,width=2)
-    d.draw.line((480,350,480,715),fill=LINE,width=2)
-    d.text(50,360,"적용 절차",34,bold=True)
-    d.text(50,415,"Q-01 / R4\n근거  3.2 조항",33)
-    d.text(50,510,"원문 보기",29,TEAL)
-    d.text(50,550,"검토 역할",34,bold=True)
-    d.text(50,605,"품질 담당 · 공정 담당\n담당자 매핑 확인",31)
-    d.text(530,360,"필수 증빙",36,bold=True)
-    for y,txt,checked in [(435,"검사성적서  첨부 완료",True),(510,"변경검토서  미첨부",False)]:
-        d.draw.rectangle((535,y,565,y+30),outline=TEAL,width=3)
-        if checked:d.draw.line([(540,y+15),(549,y+25),(562,y+5)],fill=TEAL,width=4)
-        d.text(590,y-2,txt,34)
-    button(d,1190,490,320,"파일 첨부")
-    d.text(530,595,"변경검토서를 첨부하면 검토 요청이 가능합니다",31,AMBER)
-    button(d,530,660,240,"초안 저장")
-    button(d,800,660,280,"검토 요청",disabled=True)
-    d.text(1110,685,"적용 오류 신고",32,TEAL)
+    d=Diagram(720)
+    d.text(800,15,"고객의 현업 아이디어를 실제 서비스로 구체화",40,bold=True,center=True)
+    steps=[(20,"1  아이디어 수집","어려운 판단\n현재 확인 방법"),
+           (425,"2  데이터 확인","원천 · 권한 · 갱신\n연결 키와 의미"),
+           (830,"3  시범 구체화","분석 질문 1종\n화면 · 평가 사례"),
+           (1235,"4  고객 검증","유용성 · 근거 확인\n보완 · 확대 · 보류")]
+    for x,t,sub in steps:d.node(x,120,345,200,t,sub,AQUA if x==830 else PALE,TEAL if x==830 else NAVY)
+    for x in (365,770,1175):d.arrow([(x,220),(x+60,220)],TEAL)
+    d.draw.line((20,390,1580,390),fill=LINE,width=2)
+    d.text(40,425,"아이디어 기록 예시",35,bold=True)
+    d.text(40,495,"판단 질문",31,TEAL,bold=True)
+    d.text(320,495,"계획과 현황의 차이에서 무엇을 더 확인해야 하는가",31)
+    d.text(40,555,"필요 정보",31,TEAL,bold=True)
+    d.text(320,555,"대상 · 기간 · 계획 · 현황 · 연결할 업무 데이터",31)
+    d.text(40,615,"기대 결과",31,TEAL,bold=True)
+    d.text(320,615,"비교 결과 · 연결 근거 · 추가 확인 항목",31)
+    d.text(800,680,"고객 피드백 → 개념과 관계 보완 + 분석 흐름과 화면 개선",30,bold=True,center=True)
     d.save("03-journey")
 
 
 def screen_header(d, active, management=False):
     d.draw.rounded_rectangle((20,20,1580,d.image.height-20),radius=12,outline=LINE,width=3,fill="white")
     d.text(50,50,"G-HeSS / 온톨로지 관리" if management else "G-HeSS / 업무지식",40,bold=True)
-    d.text(1190,60,"가상 데이터 예시",30,MUTED)
-    tabs=[(50,"개념과 관계"),(420,"원문과 근거"),(800,"지식 변경 검수"),(1190,"지식 배포 이력")] if management else [(50,"업무지식 AI"),(420,"내 업무 가이드"),(800,"개정 차이 조회"),(1190,"수정 제안")]
+    d.text(1190,60,"화면 구성 예시" if management else "서비스 화면 구상",30,MUTED)
+    tabs=[(50,"개념과 관계"),(420,"원문과 근거"),(800,"지식 변경 검수"),(1190,"지식 배포 이력")] if management else [(50,"분석 에이전트"),(420,"연결 근거"),(800,"점검 설정"),(1190,"분석 이력")]
     for x,name in tabs:
         d.text(x,120,name,32,TEAL if active==name else MUTED,bold=active==name)
     d.draw.line((50,170,1550,170),fill=LINE,width=2)
@@ -139,17 +132,16 @@ def button(d,x,y,w,label,disabled=False):
 def change_review():
     d=Diagram(850)
     screen_header(d,"지식 변경 검수",management=True)
-    d.text(50,205,"Q-01  R3 → R4 / 원문 확정",40,bold=True)
+    d.text(50,205,"문서 01  R3 → R4 / 원문 확정",40,bold=True)
     d.text(1080,215,"지식 상태  검수 대기",31,AMBER)
-    d.text(50,280,"적용 범위  사업장 A / 공정변경 요청",34)
-    for x,title in [(50,"R3 기반 지식"),(830,"R4 추출 후보")]:
-        d.text(x,365,title,35,bold=True)
+    d.text(50,280,"변경 위치  2절 용어 설명 / 용어 A",34)
+    for x,title in [(50,"R3 기반 지식"),(830,"R4 추출 후보")]:d.text(x,365,title,35,bold=True)
     d.draw.line((780,350,780,550),fill=LINE,width=2)
-    d.text(50,430,"증빙  검사성적서\n검토  품질 담당",33)
-    d.text(830,430,"증빙  검사성적서 + 변경검토서\n검토  품질 담당 + 공정 담당",33,TEAL)
+    d.text(50,430,"정의 문구  기존 설명\n출처  문서 01 R3 / 2절",33)
+    d.text(830,430,"정의 문구  변경된 설명\n출처  문서 01 R4 / 2절",33,TEAL)
     d.draw.line((50,550,1550,550),fill=LINE,width=2)
-    d.text(50,585,"영향 결과",35,bold=True)
-    d.text(330,585,"필수 증빙 관계 + 검토 역할 + 조건부 규칙 갱신",32)
+    d.text(50,585,"확인 대상",35,bold=True)
+    d.text(330,585,"용어 A의 정의 · 출처 / 문서 02의 참조 연결",32)
     d.text(330,640,"원문 R4 → 추출·매핑 검수 → 지식 K-014 반영",32,AMBER)
     button(d,50,735,240,"원문 비교")
     button(d,750,735,240,"후보 수정")
@@ -161,18 +153,18 @@ def change_review():
 def knowledge_operations():
     d=Diagram(920)
     screen_header(d,"개념과 관계",management=True)
-    d.text(50,205,"C-104  공정변경",38,bold=True)
-    d.text(50,270,"유형  업무 유형    별칭  공정 변경    담당  품질 담당",31,MUTED)
+    d.text(50,205,"용어 A  정의와 연결 정보",38,bold=True)
+    d.text(50,270,"유형  용어    정의 · 별칭 · 원문 근거를 함께 관리",31,MUTED)
     cols=[50,310,660,1020,1310]
-    for x,t in zip(cols,["관계","대상","조건","근거","지식 상태"]):d.text(x,340,t,31,bold=True)
+    for x,t in zip(cols,["관계","대상","근거 위치","문서 개정","지식 상태"]):d.text(x,340,t,31,bold=True)
     d.draw.line((50,390,1550,390),fill=LINE,width=2)
-    for x,t in zip(cols,["필수 증빙","변경검토서","사업장 A","Q-01 R4","검수 대기"]):d.text(x,415,t,31,TEAL)
-    for x,t in zip(cols,["필수 증빙","검사성적서","사업장 A","Q-01 R3","반영 완료"]):d.text(x,480,t,31)
+    for x,t in zip(cols,["정의된 곳","문서 01","2절 용어 설명","R4","검수 대기"]):d.text(x,415,t,31,TEAL)
+    for x,t in zip(cols,["정의된 곳","문서 01","2절 용어 설명","R3","반영 완료"]):d.text(x,480,t,31)
     d.draw.line((50,540,1550,540),fill=LINE,width=2)
-    d.text(50,580,"R-104  관계 후보와 근거",35,bold=True)
-    d.text(50,640,"확정 원문  Q-01 R4 / 3.2\n공정변경 시 변경검토서 첨부",31)
+    d.text(50,580,"정의와 출처의 변경 후보",35,bold=True)
+    d.text(50,640,"확정 원문  문서 01 R4 / 2절\n변경된 용어 설명 확인",31)
     d.arrow([(650,685),(810,685)])
-    d.text(850,635,"적용 조건  요청 유형 = 공정변경\n필수 증빙  변경검토서",31)
+    d.text(850,635,"용어 A의 정의 갱신 후보\n출처를 R4로 연결",31)
     button(d,50,765,240,"근거 보기")
     button(d,320,765,240,"후보 수정")
     button(d,1030,765,470,"지식 변경 검수로 이동")
@@ -266,7 +258,7 @@ def wiki():
     d.node(20,390,360,150,"관리 규칙","유형 · 병합 · 갱신 기준")
     d.draw.rounded_rectangle((510,115,1110,540),radius=16,outline=TEAL,width=3,fill=AQUA)
     d.text(810,140,"LLM Wiki 지식 항목",40,bold=True,center=True)
-    d.text(550,215,"개념 C-104  공정변경\n정의 · 별칭 · 개념 유형\n규칙 R-104  필수 증빙 관계\n증빙 변경검토서 / 조건 사업장 A\n근거  Q-01 / R4 / 3.2\n개정 · 승인 상태 · 변경 이력",31)
+    d.text(550,215,"개념  용어 A / 고유 ID\n정의 · 별칭 · 개념 유형\n정의된 곳  문서 01 R4 / 2절\n참조 관계  문서 02 → 문서 01\n관계별 근거 · 검수 상태\n지식 배포 버전 · 변경 이력",31)
     d.node(1240,115,340,150,"지식 검수","추출 · 매핑 확인")
     d.node(1240,390,340,150,"조회 데이터","승인 관계와 조건")
     for y in (190,465):d.arrow([(380,y),(510,y)])
@@ -278,64 +270,69 @@ def wiki():
 
 
 def agent():
-    d=Diagram(820)
-    screen_header(d,"업무지식 AI")
-    d.text(50,205,"업무지식 에이전트",40,bold=True)
-    d.text(50,280,"질문   공정변경 검토에 무엇이 필요한가요?",34)
-    d.text(50,340,"조건 확인   어느 사업장과 제품에 적용하시나요?",32,TEAL)
-    for x,w,label in [(50,330,"사업장 A"),(410,330,"제품 P-100"),(770,760,"기준일 2026-11-18 / R4 확인")]:
-        d.draw.rounded_rectangle((x,400,x+w,460),radius=8,outline=LINE,width=2,fill=PALE)
-        d.text(x+20,417,label,29)
-    d.text(50,505,"안내   검사성적서와 변경검토서가 필요합니다.",34,bold=True)
-    d.text(150,562,"품질 담당과 공정 담당의 검토를 확인하세요.",32)
-    d.text(50,625,"근거   Q-01 / R4 / 3.2 조항  ·  적용 규칙 R-104",30,TEAL)
-    button(d,50,710,330,"업무 가이드 열기")
-    button(d,410,710,310,"개정 차이 보기")
-    button(d,1240,710,280,"수정 제안")
+    d=Diagram(880)
+    screen_header(d,"분석 에이전트")
+    d.text(50,205,"계획과 현황을 비교하고 관련 업무에서 확인할 항목을 알려주세요",33,bold=True)
+    for x,w,label in [(50,460,"분석 대상  고객과 선정"),(540,430,"기간  사용자가 지정"),(1000,530,"데이터 시점 · 버전 표시")]:
+        d.draw.rounded_rectangle((x,280,x+w,345),radius=8,outline=LINE,width=2,fill=PALE)
+        d.text(x+20,300,label,29)
+    d.draw.line((760,385,760,685),fill=LINE,width=2)
+    d.text(50,390,"비교 결과",35,bold=True)
+    d.text(50,455,"계획 · 현황 · 차이\n대상과 기간 · 단위 일치 확인\n원천 값과 계산 근거 열람",32)
+    d.text(830,390,"연결 분석과 다음 확인",35,bold=True)
+    d.text(830,455,"관련 업무의 연결 경로\n확인된 사실 / 연관 가설 구분\n추가로 조회할 항목 제안",32,TEAL)
+    d.text(50,635,"근거  원천 데이터 · 조회 시각 · 계획 버전 · 지식 배포 버전",30,MUTED)
+    d.text(50,700,"능동적 점검  고객이 정한 관심 대상과 주기 · 조건으로 분석",31,AMBER)
+    button(d,50,775,310,"연결 근거 보기")
+    button(d,390,775,280,"추가 분석")
+    button(d,1240,775,280,"판단 피드백")
     d.save("11-agent")
 
 
 def neo4j_example():
     d=Diagram(680)
-    d.text(800,10,"질문  이 조항의 개정으로 어떤 업무지식이 달라지는가",36,bold=True,center=True)
-    d.node(20,115,360,150,"근거 조항","Q-01 / R4 / 3.2")
-    d.node(600,115,400,150,"적용 규칙","사업장 A · 공정변경",AQUA,TEAL)
-    d.node(1220,115,360,150,"필수 증빙","변경검토서")
-    d.arrow([(600,190),(380,190)])
-    d.text(490,140,"근거로 함",28,MUTED,center=True)
-    d.arrow([(1000,190),(1220,190)])
-    d.text(1110,140,"필요로 함",28,MUTED,center=True)
-    d.node(310,400,440,150,"관련 업무","공정변경 검토")
-    d.node(890,400,440,150,"체크리스트","필수 첨부 항목")
+    d.text(800,10,"질문  문서 01의 정의가 바뀌면 무엇을 확인해야 하는가",36,bold=True,center=True)
+    d.node(20,115,360,150,"용어 A","정의 · 별칭")
+    d.node(600,115,400,150,"문서 01","R4 / 2절 용어 설명",AQUA,TEAL)
+    d.node(1220,115,360,150,"문서 02","명시적 참조 근거")
+    d.arrow([(380,190),(600,190)])
+    d.text(490,140,"정의된 곳",28,MUTED,center=True)
+    d.arrow([(1220,190),(1000,190)])
+    d.text(1110,140,"참조함",28,MUTED,center=True)
+    d.node(310,400,440,150,"확인할 지식","용어 정의 · 출처 갱신")
+    d.node(890,400,440,150,"확인할 연결","참조 근거 · 개정 일치")
     d.arrow([(750,265),(750,330),(530,330),(530,400)],TEAL)
     d.arrow([(850,265),(850,330),(1110,330),(1110,400)],TEAL)
-    d.text(800,350,"연결된 표시 항목",28,TEAL,center=True)
-    d.text(800,610,"Cypher 조회 → 영향 목록 표시 → 원문·변경안 검토",34,bold=True,center=True)
+    d.text(800,610,"Cypher로 연결 경로 조회 → 확인 대상 표시 → 근거 검토",34,bold=True,center=True)
     d.save("12-neo4j")
 
 
 def rdf_query():
     d=Diagram(670)
-    d.text(800,15,"하나의 규칙을 여러 RDF 문장으로 표현",38,bold=True,center=True)
-    d.node(20,185,360,150,"규칙 R-104","Q-01 R4의 적용 규칙",AQUA,TEAL)
-    for y,rel,value in [(85,"적용 사업장","사업장 A"),(195,"요청 유형","공정변경"),(305,"필수 증빙","변경검토서"),(415,"근거 조항","Q-01 / R4 / 3.2")]:
-        d.arrow([(380,260),(475,260),(475,y+42),(1000,y+42)])
-        d.text(700,y+6,rel,30,TEAL,center=True)
-        d.draw.rounded_rectangle((1000,y,1580,y+85),radius=10,fill=PALE,outline=LINE,width=2)
-        d.text(1290,y+23,value,32,center=True)
-    d.draw.line((20,545,1580,545),fill=LINE,width=2)
-    d.text(30,575,"조회 조건  사업장 A + 공정변경 + 유효 승인본",32,bold=True)
-    d.text(30,625,"공통 조회 결과  증빙 ID · 적용 조건 · 근거 · 배포 버전",32,TEAL)
+    d.text(800,15,"대상과 관계를 RDF 문장으로 표현",38,bold=True,center=True)
+    for x,t in [(245,"주체"),(800,"관계"),(1350,"대상 또는 값")]:d.text(x,95,t,30,MUTED,center=True)
+    for y,a,r,b in [(155,"용어 A","정의된 곳","문서 01 R4 / 2절"),(275,"문서 02","참조함","문서 01"),(395,"용어 A","표기","용어 A")]:
+        for x,w,t in [(20,450,a),(1120,460,b)]:
+            d.draw.rounded_rectangle((x,y,x+w,y+85),radius=10,fill=PALE,outline=LINE,width=2)
+            d.text(x+w/2,y+24,t,32,center=True)
+        d.arrow([(470,y+43),(1120,y+43)],TEAL)
+        d.draw.rectangle((660,y,940,y+80),fill="white")
+        d.text(800,y+20,r,32,TEAL,center=True)
+    d.draw.line((20,535,1580,535),fill=LINE,width=2)
+    d.text(30,565,"SPARQL 질문  문서 01을 참조하는 문서는 무엇인가",32,bold=True)
+    d.text(30,620,"조회 결과  문서 02 + 참조 근거 · 개정 · 지식 배포 버전",32,TEAL)
     d.save("13-rdf-query")
 
 
 def service_extensions():
-    d=Diagram(580)
-    d.node(20,30,1560,125,"공통 온톨로지와 조회 인터페이스","개념 · 관계 · 조건 · 근거 · 승인 버전",AQUA,TEAL)
-    for x,t,sub in [(20,"전용 에이전트","조건 확인 · 근거 답변"),(570,"업무 가이드","체크리스트 · 요청 초안"),(1120,"영향·기준 조회","개정 영향 · 규격 비교")]:
-        d.arrow([(800,155),(800,225),(x+230,225),(x+230,290)],TEAL)
-        d.node(x,290,460,150,t,sub)
-    d.text(800,500,"선정 사례로 활용 가능성 확인 → 업무와 연계 데이터에 맞춰 서비스 확장",32,bold=True,center=True)
+    d=Diagram(660)
+    for x,t,sub in [(20,"실시간 현황","값 · 시각 · 단위"),(570,"계획 데이터","대상 · 기간 · 계획 버전"),(1120,"관련 업무 데이터","연결 키 · 업무별 정보")]:
+        d.node(x,25,460,130,t,sub)
+        d.arrow([(x+230,155),(x+230,200),(800,200),(800,245)],TEAL)
+    d.node(20,245,1560,130,"온톨로지와 데이터 연결 명세","공통 개념 · ID 대응 · 관계 의미 · 근거 · 조회 범위",AQUA,TEAL)
+    d.arrow([(800,375),(800,430)],TEAL)
+    d.node(20,430,1560,125,"분석 에이전트","대상 해석 → 조회 선택 → 계산과 연결 분석 → 후속 확인 제안")
+    d.text(800,605,"비교 결과 · 연결 경로 · 근거 · 다음 확인  |  고객 아이디어로 구체화",32,bold=True,center=True)
     d.save("14-services")
 
 
