@@ -30,7 +30,7 @@ GaiA Framework 2.0은 LangGraph 기반이다. 업무 실행 흐름을 Workflow �
 - GaiA Chat → A2A. GaiA Market에서 Agent 사용 권한을 받으면 Agent 측 별도 로그인 없이 이용한다.
 - Cubebot → Cuberouter. A2A와 Cubebot은 G-HeSS SSO 토큰을 받을 수 없어 G-HeSS가 제공한 Agent 전용 API를 사용한다.
 - 자체 WebApp과 G-HeSS Widget → External Gateway Endpoint. 직접 호출도 기술적으로 가능하나 사내 지침에 따라 Agent 요청은 Gateway를 경유한다. 기타 관리 기능은 API를 직접 호출한다.
-- G-HeSS Sidebar는 문서 제정·개정 화면의 입력값을 자동으로 채운다. 상세 연동 경로는 확인 대상이다.
+- G-HeSS Sidebar는 표지 제·개정 시 표지 입력 항목을 자동으로 채운다. 표준 초안 작성은 공통 Workflow에서 담당한다. 상세 연동 경로는 확인 대상이다.
 
 SSO 세션 토큰 로그인은 WebApp과 Widget에만 적용한다. 토큰이 있으면 사용자 권한 범위에서 기존 G-HeSS API도 연동할 수 있다. 토큰이 필요한 기능은 토큰 없는 채널에서 사용할 수 없다. G-HeSS API로 사용자 정보, 표지(제목, 표준 Owner, 개정 이력, 다운로드 주소 등)와 결재 상태를 조회한다.
 
