@@ -22,7 +22,9 @@
 운영팀이 1일차에는 한 요청이 어떤 채널과 업무 기능을 거쳐 무엇을 근거로 응답했는지 추적한다. 2일차에는 실제 코드와 데이터로 파이프라인을 따라가며 변경과 검증을 연습한다. 하루 3~4시간은 가안이다. 2일차 PPTX는 아직 제작 대상이 아니다.
 
 ## 개발 배경과 화면
-[WeKnora](https://github.com/Tencent/WeKnora)는 Tencent가 공개한 문서 검색·질의응답용 오픈소스 프로젝트다. 언어 모델이 문서에서 찾은 내용을 근거로 답변을 생성한다. G-HeSS는 이 프로젝트를 참조해 개발을 시작했다. Python docparser를 가져와 Excel과 이미지 파일 처리를 확장했다. Go 백엔드 주요 로직은 FastAPI 기반 GaiA Framework용 Python으로, Vue 화면은 React로 전환했다. TDesign에서 shadcn/ui로 옮기며 공통 디자인 체계를 유지했다. 화면 추가 시 기존 컴포넌트와 디자인 토큰을 먼저 확인한다.
+[WeKnora 공식 README](https://github.com/Tencent/WeKnora#readme)는 WeKnora를 기업 문서 이해, 의미 검색, 추론을 지원하는 Tencent의 LLM 기반 오픈소스 프레임워크로 소개한다. 문서 근거를 인용하는 질의응답(RAG), 도구를 활용하는 에이전트, 문서를 위키로 정리하는 기능을 제공한다. [원본 RAG 처리 흐름](https://github.com/Tencent/WeKnora/blob/17f893865d4d8337f7e0bf942c6931a8ce7a08c1/website-docs/02-architecture/04-rag-pipeline.md)에서는 검색 후보의 순위를 다시 매긴 뒤 답변에 필요한 문맥을 구성한다.
+
+**G-HeSS AI Agent 적용 범위**는 구축 담당자의 설명을 기준으로 한다. WeKnora를 참조해 개발을 시작했으며 위키 기능의 도입 여부는 확인되지 않았다. Python docparser를 가져와 Excel과 이미지 파일 처리를 확장했다. Go 백엔드 주요 로직은 FastAPI 기반 GaiA Framework용 Python으로, Vue 화면은 React로 전환했다. TDesign에서 shadcn/ui로 옮기며 공통 디자인 체계를 유지했다. 화면 추가 시 기존 컴포넌트와 디자인 토큰을 먼저 확인한다.
 대화 UX는 코딩 에이전트의 사용 방식을 참고했다. 추론 표시용 정보 렌더링, 응답 중지, 재생성, 진행 중 추가 지시(Steer), 후속 요청 대기(Queue)를 제공한다.
 
 ## 채널, 인증과 실행
