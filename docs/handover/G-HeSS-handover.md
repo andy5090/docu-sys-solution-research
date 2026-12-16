@@ -39,7 +39,7 @@ SSO 세션 토큰 로그인은 WebApp과 Widget에만 적용한다. 토큰이 �
 ## 배포와 공용 인프라
 G-HeSS AI Agent 서버는 Backend와 Widget 리소스를 함께 제공한다. 기존 G-HeSS와 React 버전이 달라 직접 컴포넌트 통합에 제약이 있었고 기존 화면의 배포에도 제약이 있었다. G-HeSS HTML 헤더에 스크립트를 삽입해 Widget을 로드한다. 리소스 제공과 Agent 호출을 구분한다.
 - AI Agent DEV ↔ Milvus DEV, Oracle DEV, ghess-front-assist DEV, G-HeSS DEV. PRD는 각각 PRD끼리 연동한다. ghess-front-assist는 서비스 화면과 관리자 페이지를 제공한다.
-- 예외는 문서 파이프라인이다. 리소스 할당이 가장 큰 mdm-ai DEV가 유일한 메인 서버다. Milvus DEV·PRD 및 Oracle PRD의 자체 서비스 DB와 G-HeSS DB에 연결된다. 연결 대상만으로 동시 쓰기 여부를 단정하지 않는다.
+- **mdm-ai는 문서 파이프라인 서버다.** 리소스 할당이 가장 큰 mdm-ai DEV가 개발과 운영의 문서 처리를 함께 담당하는 유일한 메인 파이프라인 서버다. Milvus DEV·PRD 및 Oracle PRD의 자체 서비스 DB와 G-HeSS DB에 연결된다. 연결 대상만으로 동시 쓰기 여부를 단정하지 않는다.
 - 문서 단위 병렬 처리 Worker 4대는 구 파이프라인 프로젝트 gaia-prj-0011-v1의 DEV·STG·PRD와 mdm-ai PRD다. 모두 현역이다. 양쪽 ghess-front-assist의 문서 처리 대장은 같은 파이프라인 현황을 표시한다.
 - mdm-ai DEV 변경과 재시작은 운영 적재에 영향을 줄 수 있다. 작업 전 실행 중인 문서와 대상 환경, 복구 지점을 확인한다.
 
