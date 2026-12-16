@@ -22,7 +22,7 @@
 운영팀이 1일차에는 한 요청이 어떤 채널과 업무 기능을 거쳐 무엇을 근거로 응답했는지 추적한다. 2일차에는 실제 코드와 데이터로 파이프라인을 따라가며 변경과 검증을 연습한다. 하루 3~4시간은 가안이다. 2일차 PPTX는 아직 제작 대상이 아니다.
 
 ## 개발 배경과 화면
-[WeKnora](https://github.com/Tencent/WeKnora)는 Tencent가 공개한 오픈소스 지식 플랫폼이다. 문서에서 질문과 관련된 내용을 찾아 언어 모델이 그 근거를 바탕으로 답변하도록 한다. G-HeSS는 이 프로젝트를 참조해 개발을 시작했다. Python docparser를 가져와 Excel과 이미지 파일 처리를 확장했다. Go 백엔드 주요 로직은 FastAPI 기반 GaiA Framework용 Python으로, Vue 화면은 React로 전환했다. TDesign에서 shadcn/ui로 옮기며 공통 디자인 체계를 유지했다. 화면 추가 시 기존 컴포넌트와 디자인 토큰을 먼저 확인한다.
+[WeKnora](https://github.com/Tencent/WeKnora)는 Tencent가 공개한 문서 검색·질의응답용 오픈소스 프로젝트다. 언어 모델이 문서에서 찾은 내용을 근거로 답변을 생성한다. G-HeSS는 이 프로젝트를 참조해 개발을 시작했다. Python docparser를 가져와 Excel과 이미지 파일 처리를 확장했다. Go 백엔드 주요 로직은 FastAPI 기반 GaiA Framework용 Python으로, Vue 화면은 React로 전환했다. TDesign에서 shadcn/ui로 옮기며 공통 디자인 체계를 유지했다. 화면 추가 시 기존 컴포넌트와 디자인 토큰을 먼저 확인한다.
 대화 UX는 코딩 에이전트의 사용 방식을 참고했다. 추론 표시용 정보 렌더링, 응답 중지, 재생성, 진행 중 추가 지시(Steer), 후속 요청 대기(Queue)를 제공한다.
 
 ## 채널, 인증과 실행
