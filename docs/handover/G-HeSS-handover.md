@@ -28,9 +28,9 @@
 대화 UX는 코딩 에이전트의 사용 방식을 참고했다. 추론 표시용 정보 렌더링, 응답 중지, 재생성, 진행 중 추가 지시(Steer), 후속 요청 대기(Queue)를 제공한다.
 
 ## 채널, 인증과 실행
-G-HeSS AI Agent는 GaiA Framework 2.0에 Deep Agents(`deepagents`)를 연동해 지침, 도구와 서브에이전트를 구성한다. 사내 GaiA 모델 서빙 환경의 제약을 고려해 응답 속도를 최적화하고자 하네스 내 모든 에이전트가 동일한 모델을 사용한다.
+G-HeSS AI Agent는 GaiA Framework 2.0에 Deep Agents(`deepagents`)를 연동해 질의를 입력받고 응답을 출력한다. 하네스는 지침과 가드레일을 적용하며, 업무에 따라 도구와 서브에이전트를 활용한다. RAG는 문서 근거가 필요할 때 호출할 수 있는 도구 중 하나다. 사내 GaiA 모델 서빙 환경의 제약을 고려해 응답 속도를 최적화하고자 하네스 내 모든 에이전트가 동일한 모델을 사용한다.
 
-구현 저장소에서 워크플로 입력이 에이전트에 전달되고 결과가 워크플로 출력으로 반환되는 경로를 추적한다. `deepagents` 버전, 에이전트 생성 위치, 지침·도구·서브에이전트 등록 방식과 Sidebar 적용 여부를 확인한다.
+구현 저장소에서 사용자 질의가 에이전트에 전달되고 응답이 반환되는 경로를 추적한다. `deepagents` 버전, 에이전트 생성 위치, 지침과 가드레일 적용 위치, RAG 등 도구와 서브에이전트 등록 방식과 Sidebar 적용 여부를 확인한다.
 
 GaiA Chat, Cubebot, 자체 WebApp, G-HeSS Widget은 공통 Workflow를 이용한다. Sidebar는 별도 Workflow다.
 - GaiA Chat → A2A. GaiA Market에서 Agent 사용 권한을 받으면 Agent 측 별도 로그인 없이 이용한다.
