@@ -46,7 +46,8 @@ SSO 세션 토큰 로그인은 WebApp과 Widget에만 적용한다. 토큰이 �
 
 ## 배포와 공용 인프라
 G-HeSS AI Agent 서버는 Backend와 Widget 리소스를 함께 제공한다. 기존 G-HeSS와 React 버전이 달라 직접 컴포넌트 통합에 제약이 있었고 기존 화면의 배포에도 제약이 있었다. G-HeSS HTML 헤더에 스크립트를 삽입해 Widget을 로드한다. 리소스 제공과 Agent 호출을 구분한다.
-- AI Agent는 각 환경의 ghess-front-assist, G-HeSS API, Milvus와 연결된다. Oracle은 에이전트 서비스 DB DEV와 G-HeSS DB DEV, 에이전트 서비스 DB PRD와 G-HeSS DB PRD로 구분한다. 일반 서비스는 같은 환경끼리 연동한다.
+- AI Agent는 각 환경의 ghess-front-assist, G-HeSS API, Milvus와 연결된다. Oracle은 에이전트 서비스 DB DEV와 G-HeSS DB DEV, 에이전트 서비스 DB PRD와 G-HeSS DB PRD로 구분한다. 이들 서비스와 DB는 같은 환경끼리 연동한다.
+- **공용 저장소**는 단일 NAS와 PRD 오브젝트 스토리지다. DEV와 PRD 모두 같은 NAS를 사용하며, DEV에서도 PRD 오브젝트 스토리지에 연결한다. 파일 변경 전에는 NAS 경로 또는 오브젝트 스토리지의 대상 버킷과 경로를 확인한다.
 - **문서 적재 파이프라인**은 B의 DEV 서버에서 개발과 운영 문서를 처리한다. Milvus DEV·PRD, 에이전트 서비스 DB PRD, G-HeSS DB PRD에 연결한다. 두 Milvus 환경에 동시 적재하는지는 코드에서 확인한다.
 - 워커는 A의 DEV·STG·PRD 및 B의 PRD에 각각 배치되어 문서 단위로 병렬 처리한다. ghess-front-assist의 DEV와 PRD 모두 동일한 파이프라인 현황을 표시한다.
 - 문서 적재 파이프라인 서버 변경과 재시작은 운영 적재에 영향을 줄 수 있다. 작업 전 실행 중인 문서와 대상 환경, 복구 지점을 확인한다.
