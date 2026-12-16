@@ -24,7 +24,9 @@
 ## 개발 배경과 화면
 [WeKnora](https://github.com/Tencent/WeKnora#readme)는 Tencent가 공개한 문서 처리·검색용 오픈소스 프레임워크다. [원본 RAG 처리 흐름](https://github.com/Tencent/WeKnora/blob/17f893865d4d8337f7e0bf942c6931a8ce7a08c1/website-docs/02-architecture/04-rag-pipeline.md)에서는 검색 후보의 순위를 다시 매긴 뒤 답변에 필요한 문맥을 구성한다. 연결된 언어 모델이 이 문맥을 바탕으로 답변을 생성한다.
 
-**G-HeSS AI Agent 적용 범위**는 구축 담당자의 설명을 기준으로 한다. WeKnora를 참조해 개발을 시작했다. Python docparser를 가져와 Excel과 이미지 파일 처리를 확장했다. Go 백엔드 주요 로직은 FastAPI 기반 GaiA Framework용 Python으로, Vue 화면은 React로 전환했다. TDesign에서 shadcn/ui로 옮기며 공통 디자인 체계를 유지했다. 화면 추가 시 기존 컴포넌트와 디자인 토큰을 먼저 확인한다.
+**G-HeSS AI Agent 적용 범위**는 구축 담당자의 설명을 기준으로 한다. WeKnora를 참조해 개발을 시작했다. WeKnora 문서 파서를 기반으로 Excel과 이미지 파일 처리를 확장했다. 기존 설계 문서가 참조한 버전에서 [문서 처리 프로젝트](https://github.com/Tencent/WeKnora/blob/17f893865d4d8337f7e0bf942c6931a8ce7a08c1/docreader/pyproject.toml)의 이름은 `docreader`이며, Python으로 구현한 형식별 파서는 [`docreader/parser`](https://github.com/Tencent/WeKnora/tree/17f893865d4d8337f7e0bf942c6931a8ce7a08c1/docreader/parser)에 있다.
+
+Go 백엔드 주요 로직은 FastAPI 기반 GaiA Framework용 Python으로, Vue 화면은 React로 전환했다. TDesign에서 shadcn/ui로 옮기며 공통 디자인 체계를 유지했다. 화면 추가 시 기존 컴포넌트와 디자인 토큰을 먼저 확인한다.
 대화 UX는 코딩 에이전트의 사용 방식을 참고했다. 추론 표시용 정보 렌더링, 응답 중지, 재생성, 진행 중 추가 지시(Steer), 후속 요청 대기(Queue)를 제공한다.
 
 ## 채널, 인증과 실행
