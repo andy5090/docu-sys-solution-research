@@ -26,7 +26,11 @@
 대화 UX는 코딩 에이전트의 사용 방식을 참고했다. 추론 표시용 정보 렌더링, 응답 중지, 재생성, 진행 중 추가 지시(Steer), 후속 요청 대기(Queue)를 제공한다.
 
 ## 채널, 인증과 실행
-GaiA Framework 2.0은 LangGraph 기반이다. 업무 실행 흐름을 Workflow 단위로 구성한다. 앞의 네 채널은 공통 Workflow를 이용한다. Sidebar는 별도 Workflow다.
+GaiA Framework 2.0은 LangGraph 기반이다. G-HeSS AI Agent는 LangGraph의 워크플로 입출력 방식을 유지하면서 에이전트 구성에 Deep Agents(`deepagents`) 라이브러리를 연동했다. 개발팀은 지침, 도구, 서브에이전트를 중심으로 에이전틱 시스템을 구성할 때 이 방식이 더 직관적이라고 판단했다.
+
+구현 저장소에서 LangGraph 입력이 에이전트에 전달되고 결과가 워크플로 출력으로 반환되는 경로를 추적한다. `deepagents` 버전, 에이전트 생성 위치, 지침·도구·서브에이전트 등록 방식과 Sidebar 적용 여부를 확인한다.
+
+GaiA Chat, Cubebot, 자체 WebApp, G-HeSS Widget은 공통 Workflow를 이용한다. Sidebar는 별도 Workflow다.
 - GaiA Chat → A2A. GaiA Market에서 Agent 사용 권한을 받으면 Agent 측 별도 로그인 없이 이용한다.
 - Cubebot → Cuberouter. A2A와 Cubebot은 G-HeSS SSO 토큰을 받을 수 없어 G-HeSS가 제공한 Agent 전용 API를 사용한다.
 - 자체 WebApp과 G-HeSS Widget → External Gateway Endpoint. 직접 호출도 기술적으로 가능하나 사내 지침에 따라 Agent 요청은 Gateway를 경유한다. 기타 관리 기능은 API를 직접 호출한다.
